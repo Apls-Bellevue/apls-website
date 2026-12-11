@@ -447,7 +447,7 @@ a.program h3 { color: var(--navy); }
 .step h3 { margin: 0 0 .35rem; color: var(--navy); }
 .step p { color: var(--muted); margin: 0 0 1rem; }
 .step p:last-child { margin-bottom: 0; }
-.step .btn { margin-top: .2rem; }
+.step .btn { margin-top: .2rem; width: min(100%, 12.5rem); text-align: center; }
 
 /* ---------- Tour booking ---------- */
 .tour-booking-container { max-width: 1080px; }
@@ -491,6 +491,7 @@ a.program h3 { color: var(--navy); }
 .faq details p { color: var(--muted); margin: 0 0 1.1rem; }
 
 /* ---------- Forms page groups ---------- */
+.forms-section { padding-block: clamp(1.5rem, 3vw, 2rem); }
 .form-group { margin: 0 0 1.6rem; }
 .form-group h3 { margin: 0 0 .4rem; color: var(--navy); }
 .prog-downloads-stack { flex-direction: column; gap: .7rem; }
