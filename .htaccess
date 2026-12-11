@@ -25,6 +25,12 @@ DirectoryIndex index.html index.php
   RewriteRule ^lighthouse/?$ /_newsite/japanese.html?utm_source=lighthouse&utm_medium=referral&utm_campaign=japanese_enrollment_2027&utm_content=town_info [R=302,L,NE]
   RewriteRule ^lighthouse/?$ /japanese.html?utm_source=lighthouse&utm_medium=referral&utm_campaign=japanese_enrollment_2027&utm_content=town_info [R=302,L,NE]
 
+  # Retire application PDFs left on cPanel by earlier SFTP deployments.
+  RewriteRule ^pdfs/(Preschool-Application|Kindergarten-1st-Grade-Application|Summer-Camp-Application-2026)\.pdf$ https://app.zornicare.com/enrollment/apls/apply [R=301,L,NC]
+  RewriteRule ^pdfs/Chinese-Japanese[[:space:]]MW-W[[:space:]]afterschool[[:space:]]classes-Fall[[:space:]]2026_Final\.pdf$ https://app.zornicare.com/enrollment/apls/apply [R=301,L,NC]
+  RewriteRule ^pdfs/Sat\.[[:space:]]school[[:space:]]classes_APLS_Fall[[:space:]]2026_Final\.pdf$ https://app.zornicare.com/enrollment/apls/apply [R=301,L,NC]
+  RewriteRule ^pdfs/uploads/2026/(after-school-monday-wednesday-(2a2a1795|6132b3e0|d83af301)|saturday-class-2027-af0ff13d)\.pdf$ https://app.zornicare.com/enrollment/apls/apply [R=301,L,NC]
+
   # --- Old homepage -> new homepage (avoid a duplicate /index.php) ---
   RewriteRule ^index\.php$ / [R=301,L]
 

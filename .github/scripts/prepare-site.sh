@@ -32,15 +32,10 @@ pages=(
 )
 
 pdfs=(
-  "Chinese-Japanese MW-W afterschool classes-Fall 2026_Final.pdf"
   Emergency-Plan.pdf
   Health-Policy.pdf
-  Kindergarten-1st-Grade-Application.pdf
   Parent-Handbook-2025.pdf
   Pesticide-Policy.pdf
-  Preschool-Application.pdf
-  "Sat. school classes_APLS_Fall 2026_Final.pdf"
-  Summer-Camp-Application-2026.pdf
   Summer-Camp-Flyer-2026.pdf
   WA-Birth-to-5-Curriculum.pdf
 )

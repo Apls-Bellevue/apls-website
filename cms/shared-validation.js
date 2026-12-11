@@ -147,6 +147,13 @@
     var program = (tuition.programs || {})[programKey] || {};
     var rows = input.calendarRows || calendarToRows(input.calendar);
     var errors = [];
+    (tuition.fees || []).forEach(function (fee) {
+      if ((fee.appliesTo || []).indexOf(programKey) === -1) return;
+      if (fee.linkText || fee.linkUrl) {
+        if (!fee.linkText || String(fee.text || "").indexOf(fee.linkText) === -1) errors.push((fee.label || "Fee") + ": Link text must appear in Details.");
+        if (!/^https?:\/\/[^\s/?#]+(?:[/?#]\S*)?$/i.test(String(fee.linkUrl || ""))) errors.push((fee.label || "Fee") + ": Link URL must be a valid http or https URL.");
+      }
+    });
     var warnings = [];
     var start = dateFromIso(program.startDate);
     var calendarStartValue = supportsSeparateCalendarStart(programKey) ? program.calendarStartDate || program.startDate : program.startDate;

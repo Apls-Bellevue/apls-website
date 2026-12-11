@@ -220,9 +220,8 @@ the editor to Parry for something she could fix in seconds.
 ## 9. PDF documents
 
 `data/documents.js` drives the handbook and policy list on `forms.html`.
-Program application forms stay in `data/tuition.js` as `applicationUrl`, so a
-program never has two sources of truth; the Programs editor uploads into that
-same field.
+Program application links stay in `data/tuition.js` as `applicationUrl`, so a
+program never has two sources of truth; the Programs editor updates that field.
 
 Uploads land in `pdfs/uploads/YYYY/<slug>-<hash>.pdf`. The worker checks the
 path shape, a 10 MB ceiling, and a `%PDF-` signature, so a renamed file cannot

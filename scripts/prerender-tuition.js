@@ -95,7 +95,14 @@ function renderTable(columns, rows) {
 function renderFees(fees) {
   var lines = ['<ul class="fee-list">'];
   fees.forEach(function (fee) {
-    lines.push("  <li><strong>" + escapeHtml(fee.label) + "</strong>" + escapeHtml(fee.text || "") + "</li>");
+    var text = fee.text || "";
+    var linkIndex = fee.linkText ? text.indexOf(fee.linkText) : -1;
+    var details = escapeHtml(text);
+    if (linkIndex !== -1 && /^https?:\/\//i.test(fee.linkUrl || "")) {
+      details = escapeHtml(text.slice(0, linkIndex)) + '<a href="' + escapeHtml(fee.linkUrl) + '">' +
+        escapeHtml(fee.linkText) + "</a>" + escapeHtml(text.slice(linkIndex + fee.linkText.length));
+    }
+    lines.push("  <li><strong>" + escapeHtml(fee.label) + "</strong>" + details + "</li>");
   });
   lines.push("</ul>");
   return lines.join("\n");
@@ -253,7 +260,11 @@ function renderLlmsTuition(data) {
   });
   lines.push("### " + (data.feesHeading || "Registration & other fees"));
   (data.fees || []).forEach(function (fee) {
-    lines.push("- " + fee.label + (fee.text || ""));
+    var details = fee.text || "";
+    if (fee.linkText && /^https?:\/\//i.test(fee.linkUrl || "") && details.indexOf(fee.linkText) !== -1) {
+      details = details.replace(fee.linkText, fee.linkText + " (" + fee.linkUrl + ")");
+    }
+    lines.push("- " + fee.label + details);
   });
   return lines.join("\n");
 }

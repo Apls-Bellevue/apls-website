@@ -847,7 +847,6 @@
           { value: "Inquire", label: "Inquire for availability" }
         ] }) +
         field("Application URL", base + ".applicationUrl", program.applicationUrl || "", { required: ["Open", "Waitlist", "Coming soon"].indexOf(program.enrollmentStatus) !== -1 }) +
-        documentUploadField("Replace the application form", "tuition", base + ".applicationUrl", "", { hint: "Choose a PDF to replace the application URL above. Check that the tuition and dates inside the PDF match this page. PDF \u00b7 10 MB max" }) +
         (supportsSeparateCalendarStart(selectedTuitionProgram) ? field("Calendar start date", base + ".calendarStartDate", program.calendarStartDate || "", { type: "date", hint: "Use when care or program operations begin before classes." }) : "") +
         field("Start date", base + ".startDate", program.startDate || "", { type: "date", required: fixedTermProgram(program) }) +
         field("End date", base + ".endDate", program.endDate || "", { type: "date", required: fixedTermProgram(program) }) +
@@ -884,6 +883,8 @@
         '<div class="field-grid">' +
           field("Bold label", base + ".label", fee.label || "", { textarea: true, full: true, rows: 2 }) +
           field("Details", base + ".text", fee.text || "", { textarea: true, full: true, rows: 3 }) +
+          field("Link text", base + ".linkText", fee.linkText || "", { hint: "Optional; must match text in Details." }) +
+          field("Link URL", base + ".linkUrl", fee.linkUrl || "", { hint: "Optional; use an http or https URL." }) +
         '</div><div class="program-checks">' + renderProgramChecks(base, fee.appliesTo || []) + "</div></article>";
     });
     html += "</div></section>";
@@ -1333,7 +1334,7 @@
     if (program.schedule) fragment.appendChild(node("p", "", program.schedule));
     if (program.applicationUrl) {
       var applicationLink = node("a", "preview-application-link", "Open current application");
-      applicationLink.href = "../" + program.applicationUrl;
+      applicationLink.href = /^(?:https?:)?\/\//i.test(program.applicationUrl) ? program.applicationUrl : "../" + program.applicationUrl;
       applicationLink.target = "_blank";
       applicationLink.rel = "noopener";
       fragment.appendChild(applicationLink);
@@ -1360,7 +1361,18 @@
       applicableFees.forEach(function (fee) {
         var item = node("li");
         item.appendChild(node("strong", "", fee.label || ""));
-        if (fee.text) item.appendChild(document.createTextNode(fee.text));
+        if (fee.text) {
+          var linkIndex = fee.linkText ? fee.text.indexOf(fee.linkText) : -1;
+          if (linkIndex !== -1 && /^https?:\/\//i.test(fee.linkUrl || "")) {
+            item.appendChild(document.createTextNode(fee.text.slice(0, linkIndex)));
+            var feeLink = node("a", "", fee.linkText);
+            feeLink.href = fee.linkUrl;
+            item.appendChild(feeLink);
+            item.appendChild(document.createTextNode(fee.text.slice(linkIndex + fee.linkText.length)));
+          } else {
+            item.appendChild(document.createTextNode(fee.text));
+          }
+        }
         list.appendChild(item);
       });
       fragment.appendChild(list);

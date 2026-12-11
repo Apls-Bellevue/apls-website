@@ -82,12 +82,13 @@ page, and chat answers. It also stores the current term, enrollment status,
 application URL, dates, and schedule summary for future enrollment workflows.
 Public cPanel packaging also prerenders that same data into crawler-readable
 HTML, JSON-LD, and `llms.txt`; editors still update only `data/tuition.js`.
-Application links on the Forms and program pages already read these records.
+Application URLs can be maintained in these records for enrollment workflows.
 
 Shared fees and policies are edited once beneath the program workspace. Use the
 program checkboxes to control where each shared item appears; create a separate
 shared item when a program has a different rate, such as the Summer Camp sibling
-discount.
+discount. To link part of a fee's details, enter matching link text and its URL
+in the shared fee editor.
 
 The program editor runs automatic checks while fields are edited:
 
@@ -193,7 +194,9 @@ required secret is `CPANEL_SSH_PRIVATE_KEY`.
 
 SFTP overwrites matching files one at a time and does not delete stale remote
 files. A deployment can therefore serve a brief mixture of file versions while
-it runs. Keep the old PHP files until the new site has been stable and its 301
+it runs. Old application PDF URLs are redirected to the online application in
+`.htaccess`; remove the obsolete files from cPanel storage separately if desired.
+Keep the old PHP files until the new site has been stable and its 301
 redirects have been verified.
 
 If a critical production check fails, stop making changes and restore the

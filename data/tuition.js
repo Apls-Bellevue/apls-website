@@ -13,7 +13,7 @@ window.APLS_TUITION = {
       "name": "Preschool",
       "term": "Year-round",
       "enrollmentStatus": "Open",
-      "applicationUrl": "pdfs/Preschool-Application.pdf",
+      "applicationUrl": "https://app.zornicare.com/enrollment/apls/apply",
       "startDate": "2026-09-02",
       "endDate": "2027-06-18",
       "schedule": "Monday–Friday · Half day 9:00 a.m.–12:00 p.m.; full day 8:00 a.m.–5:30 p.m.",
@@ -56,7 +56,7 @@ window.APLS_TUITION = {
       "name": "Kindergarten & 1st Grade",
       "term": "Year-round",
       "enrollmentStatus": "Open",
-      "applicationUrl": "pdfs/Kindergarten-1st-Grade-Application.pdf",
+      "applicationUrl": "https://app.zornicare.com/enrollment/apls/apply",
       "startDate": "2026-09-02",
       "endDate": "2027-06-18",
       "schedule": "Monday–Friday · 9:00 a.m.–3:00 p.m.",
@@ -86,7 +86,7 @@ window.APLS_TUITION = {
       "name": "After-School",
       "term": "Spring 2027",
       "enrollmentStatus": "Open",
-      "applicationUrl": "pdfs/uploads/2026/after-school-monday-wednesday-6132b3e0.pdf",
+      "applicationUrl": "https://app.zornicare.com/enrollment/apls/apply",
       "calendarStartDate": "2026-09-09",
       "startDate": "2027-01-06",
       "endDate": "2027-06-09",
@@ -226,7 +226,7 @@ window.APLS_TUITION = {
       "name": "Saturday School",
       "term": "Spring 2027",
       "enrollmentStatus": "Open",
-      "applicationUrl": "pdfs/uploads/2026/saturday-class-2027-af0ff13d.pdf",
+      "applicationUrl": "https://app.zornicare.com/enrollment/apls/apply",
       "startDate": "2027-01-09",
       "endDate": "2027-06-12",
       "schedule": " 9:30 a.m. – 11:00 a.m.\n11:15 a.m. – 12:45 p.m : Japanese beginner class",
@@ -299,7 +299,7 @@ window.APLS_TUITION = {
       "name": "Summer Camp",
       "term": "Summer 2026",
       "enrollmentStatus": "Closed",
-      "applicationUrl": "pdfs/Summer-Camp-Application-2026.pdf",
+      "applicationUrl": "https://app.zornicare.com/enrollment/apls/apply",
       "startDate": "2026-06-29",
       "endDate": "2026-08-21",
       "schedule": "June 29–August 21 · Half day 9:00 a.m.–12:00 p.m.; full day 9:00 a.m.–3:00 p.m.",
@@ -395,8 +395,10 @@ window.APLS_TUITION = {
         "kindergarten",
         "summer-camp"
       ],
-      "label": "Optional lunch — $5.50 per lunch or $110 per month.\nhttps://greensproutsfood.com/wp-content/uploads/2026/08/September-Offline-Menu-1.pdf",
-      "text": " A prepared lunch for children who'd prefer not to bring their own — available to Preschool, Kindergarten & 1st Grade, and Summer Camp students."
+      "label": "Optional lunch — $5.50 per lunch or $110 per month.",
+      "text": " A prepared lunch (sample menu) for children who'd prefer not to bring their own — available to Preschool, Kindergarten & 1st Grade, and Summer Camp students.",
+      "linkText": "sample menu",
+      "linkUrl": "https://greensproutsfood.com/wp-content/uploads/2026/08/September-Offline-Menu-1.pdf"
     },
     {
       "appliesTo": [

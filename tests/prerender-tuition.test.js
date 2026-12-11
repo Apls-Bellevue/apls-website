@@ -66,6 +66,11 @@ test("prerendered pages expose canonical tuition without JavaScript", function (
   assert.match(preschool, /Monthly tuition/);
   assert.match(preschool, /\$2,050/);
   assert.match(preschool, /Sibling discount/);
+  ["tuition.html", "preschool.html", "kindergarten.html", "summer-camp.html"].forEach(function (page) {
+    var content = generatedRegion(read(root, page), generator.CONTENT_START, generator.CONTENT_END);
+    assert.match(content, /A prepared lunch \(<a href="https:\/\/greensproutsfood\.com\/wp-content\/uploads\/2026\/08\/September-Offline-Menu-1\.pdf">sample menu<\/a>\) for children/);
+  });
+  assert.doesNotMatch(generatedRegion(read(root, "saturday-school.html"), generator.CONTENT_START, generator.CONTENT_END), /sample menu/);
   var preschoolSummary = generatedRegion(read(root, "preschool.html"), generator.SUMMARY_START, generator.SUMMARY_END);
   assert.match(preschoolSummary, /\$650–\$2,050 per month/);
 

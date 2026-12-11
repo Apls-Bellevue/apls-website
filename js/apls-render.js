@@ -59,7 +59,18 @@
     fees.forEach(function (fee) {
       var li = el("li");
       li.appendChild(el("strong", null, fee.label));
-      if (fee.text) li.appendChild(document.createTextNode(fee.text));
+      if (fee.text) {
+        var linkIndex = fee.linkText ? fee.text.indexOf(fee.linkText) : -1;
+        if (linkIndex !== -1 && /^https?:\/\//i.test(fee.linkUrl || "")) {
+          li.appendChild(document.createTextNode(fee.text.slice(0, linkIndex)));
+          var link = el("a", null, fee.linkText);
+          link.href = fee.linkUrl;
+          li.appendChild(link);
+          li.appendChild(document.createTextNode(fee.text.slice(linkIndex + fee.linkText.length)));
+        } else {
+          li.appendChild(document.createTextNode(fee.text));
+        }
+      }
       ul.appendChild(li);
     });
     return ul;
@@ -166,19 +177,6 @@
       });
       var rate = fee && String(fee.label || "").match(/\$[\d,.]+(?:\.\d{1,2})?\s*(?:per\s+hour|\/\s*(?:hour|hr))/i);
       if (rate) element.textContent = "\u00b7 " + rate[0].replace(/\s*(?:per\s+hour|\/\s*(?:hour|hr))$/i, "/hour");
-    });
-  }
-
-  function renderApplicationLinks() {
-    var links = document.querySelectorAll("[data-application-program]");
-    if (!links.length || typeof window.APLS_TUITION === "undefined") return;
-    var programs = window.APLS_TUITION.programs || {};
-    links.forEach(function (link) {
-      var program = programs[link.getAttribute("data-application-program")];
-      if (!program || !program.applicationUrl) return;
-      link.href = program.applicationUrl;
-      var term = program.term && program.term !== "Year-round" ? " — " + program.term : "";
-      link.textContent = "\uD83D\uDCC4 " + (program.name || "Program") + " application" + term;
     });
   }
 
@@ -1052,7 +1050,6 @@
     renderProgramTuition();
     renderTuitionSummaries();
     renderSharedFeeRates();
-    renderApplicationLinks();
     renderDocuments();
     renderProgramContent();
     renderCalendar();

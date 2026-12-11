@@ -1,7 +1,7 @@
 /* ============================================================
    ✏️  DOCUMENTS — PDF handbooks, policies, and extra forms
    ------------------------------------------------------------
-   The Forms page reads from here. Program application forms are
+   The Forms page reads from here. Program application links are
    NOT listed here: those live in data/tuition.js as
    applicationUrl, so each program has one source of truth.
 

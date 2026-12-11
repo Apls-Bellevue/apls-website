@@ -36,6 +36,16 @@ test("current canonical CMS data passes shared validation", function () {
   assert.equal(result.summary.errors, 0);
 });
 
+test("shared fee links require matching text and a safe URL", function () {
+  var data = loadData();
+  var fee = data.tuition.fees.find(function (item) { return item.linkText === "sample menu"; });
+  fee.linkText = "missing text";
+  fee.linkUrl = "javascript:alert(1)";
+  var errors = validation.validateAll(data, { today: "2026-08-21" }).programs.preschool.errors.join("\n");
+  assert.match(errors, /Link text must appear in Details/);
+  assert.match(errors, /Link URL must be a valid http or https URL/);
+});
+
 test("incorrect per-class tuition is rejected", function () {
   var data = loadData();
   var program = data.tuition.programs["after-school"];

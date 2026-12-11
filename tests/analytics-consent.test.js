@@ -225,7 +225,7 @@ test("classifies conversion links without copying contact values or visible text
     parameters: { contact_method: "phone", link_location: "footer" }
   });
   assert.deepEqual(normalize(harnesslessLinkEvent({
-    href: "pdfs/Preschool-Application.pdf",
+    href: "https://app.zornicare.com/enrollment/apls/apply",
     location: "body",
     program: "preschool"
   })), {
